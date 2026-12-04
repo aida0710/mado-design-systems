@@ -32,7 +32,10 @@
   color: var(--on-accent);
   border-color: var(--accent-strong);
 }
+/* .button:hover の背景は .button.primary より詳細度が高い。ここで背景を書き直さないと、
+   ホバーで白い文字が薄い面の色に乗り、押せないボタンに見える。 */
 .button.primary:hover:not(:disabled) {
+  background: var(--accent-strong);
   filter: brightness(0.93);
 }
 .button.small {
@@ -447,7 +450,7 @@ tr.selected td {
   align-items: center;
   gap: 5px;
   border-radius: var(--radius-pill);
-  font-size: var(--font-size-2xs);
+  font-size: var(--font-size-xs);
   letter-spacing: 0.15px;
   padding: 5px 9px;
   white-space: nowrap;

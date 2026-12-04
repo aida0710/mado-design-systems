@@ -1,5 +1,11 @@
 # 変更履歴
 
+## 0.7.3
+
+- `.button.primary`にマウスを乗せると、背景が`.button`のホバーの面の色に変わり、白い文字が読めなくなっていたのを直しました。ホバーでもアクセントの背景を保ちます。
+- 入力欄の`::placeholder`の色を`--muted`にしました。ブラウザの既定の色のままで、ダークテーマでは読みにくくなっていました。
+- `.status-badge`の文字を`--font-size-2xs`（10px）から`--font-size-xs`（11px）にしました。
+
 ## 0.7.2
 
 - `@mado/design-system/http`に、進み具合を知らせながら本文を送る`uploadWithProgress`を足しました。fetchは送信の進み具合を知らせられないのでXMLHttpRequestで送り、応答は`requestJson`と同じくスキーマで確かめ、失敗は`ApiError`にします。

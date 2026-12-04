@@ -68,6 +68,18 @@ describe('stylesheets', () => {
     expect(offending).toEqual([]);
   });
 
+  it('背景を持つボタンの種類は、ホバーでもその背景を保つ', () => {
+    const components = stylesheets.find(({ name }) => name === 'components.css').css;
+    expect(ruleBody(components, '.button:hover:not(:disabled)')).toMatch(/background\s*:/);
+    const primaryBackground = ruleBody(components, '.button.primary').match(/background\s*:\s*([^;]+);/)[1];
+    expect(ruleBody(components, '.button.primary:hover:not(:disabled)')).toContain(`background: ${primaryBackground};`);
+  });
+
+  it('placeholder の色はテーマの変数で決める', () => {
+    const base = stylesheets.find(({ name }) => name === 'base.css').css;
+    expect(ruleBody(base, '::placeholder')).toMatch(/color\s*:\s*var\(--muted\)/);
+  });
+
   it('メディアクエリは 640・900・1200px の範囲の書き方と prefers-reduced-motion だけ', () => {
     const allowed = new Set([
       '(width < 640px)',
