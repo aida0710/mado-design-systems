@@ -154,7 +154,7 @@
   align-items: center;
   gap: 12px;
   color: var(--muted);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
 }
 .page-actions {
   display: flex;
